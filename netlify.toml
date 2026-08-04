@@ -1,0 +1,25 @@
+# Netlify config untuk BKP e-Request (frontend statis)
+# Deploy folder ini (yang berisi Index.html + pages/ + js/ + css/ + assets/)
+# sebagai static site di Netlify.
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/*"
+  to   = "/Index.html"
+  status = 200
+
+[[headers]]
+  for   = "/*"
+  [headers.values]
+    X-Frame-Options           = "DENY"
+    X-Content-Type-Options    = "nosniff"
+    Referrer-Policy           = "strict-origin-when-cross-origin"
+    Cache-Control             = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for   = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
